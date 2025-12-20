@@ -1,0 +1,34 @@
+from collections import deque
+
+class Solution:
+    def bfs(self, grid, q, cnt):
+        directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+        made, sec = 0, 0
+        m, n = len(grid), len(grid[0])
+
+        while q:
+            r, c, sec = q.popleft()
+
+            for dr, dc in directions:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 1:
+                    q.append((nr, nc, sec + 1))
+                    grid[nr][nc] = -1
+                    made += 1
+        
+        return sec if made == cnt else -1
+
+    def orangesRotting(self, grid):
+        m, n = len(grid), len(grid[0])
+        cntFresh = 0
+        q = deque()
+
+        for i in range(m):
+            for j in range(n):
+                if grid[i][j] == 2:
+                    q.append((i, j, 0))
+                    grid[i][j] = -1
+                elif grid[i][j] == 1:
+                    cntFresh += 1
+
+        return self.bfs(grid, q, cntFresh)
