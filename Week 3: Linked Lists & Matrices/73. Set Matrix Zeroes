@@ -41,7 +41,6 @@ class Solution:
         if first_row_has_zero:
             for c in range(cols):
                 matrix[0][c] = 0
-
         # set the first column to zero if needed
         if first_col_has_zero:
             for r in range(rows):
